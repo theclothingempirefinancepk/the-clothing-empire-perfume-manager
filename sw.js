@@ -1,4 +1,4 @@
-const CACHE='empire-v31';
+const CACHE='empire-v33';
 const FILES=['./','index.html','app.js','sale.js','shop.js','receipt.js','pay.js','receipt.css','icons/logo-receipt.png','ui.js','icons/logo.png','styles.css','fonts/marcellus.woff2','fonts/cormorant-700.woff2','fonts/figtree-400.woff2','fonts/figtree-600.woff2','config.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));

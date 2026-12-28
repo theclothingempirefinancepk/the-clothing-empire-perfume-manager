@@ -58,6 +58,12 @@ async function draw(m,format){
  const rule=(x,y,color,width=1)=>{x.fillStyle=t?'#000':color;x.fillRect(pad,y,inner,width)};
  const blocks=[],add=(h,fn,extra)=>blocks.push({h,fn,...extra}),gap=h=>add(h,()=>{});
  const centred=(text,o={})=>{const size=o.size||fs;for(const l of wrap(text,inner,size,o.bold,o.head))add(Math.round(size*1.45),(x,y)=>put(x,l,W/2,y,{...o,align:'center'}))};
+ // Keeps every Enter typed in Settings: each line is wrapped on its own, blank lines stay blank.
+ const block=(text,align,o={})=>{const size=o.size||fs,step=Math.round(size*1.5);
+  for(const para of String(text).replace(/\r/g,'').split('\n')){
+   const lines=wrap(para,inner,size,o.bold,o.head);if(!lines.length){gap(Math.round(size*.7));continue}
+   const rtl=/[\u0600-\u06FF]/.test(para),a=align==='center'?'center':rtl?'right':'left';
+   for(const l of lines)add(step,(x,y)=>{x.direction=rtl?'rtl':'ltr';put(x,l,a==='center'?W/2:a==='right'?W-pad:pad,y,{...o,align:a});x.direction='ltr'})}};
  const pair=(k,v,o={})=>{const size=o.size||fs,left=wrap(k,inner*.55,size,o.bold,o.head),right=wrap(v,inner*.43,size,o.bold,o.head),step=Math.round(size*1.5);
   add(Math.max(left.length,right.length)*step+2,(x,y)=>{left.forEach((l,i)=>put(x,l,pad,y+i*step,o));right.forEach((l,i)=>put(x,l,W-pad,y+i*step,{...o,align:'right'}))})};
 
@@ -69,7 +75,7 @@ async function draw(m,format){
  gap(6);add(8,(x,y)=>{rule(x,y,t?MAROON:GOLD,2);rule(x,y+4,t?MAROON:GOLD,.7)});gap(4);
  centred(m.title,{size:t?13:18,head:true,color:MAROON});gap(4);
  if(m.s.status==='void'){centred('VOIDED — NOT VALID FOR PAYMENT',{size:t?12:16,bold:true,color:MAROON});pair('Voided on',m.s.voided_at?date(m.s.voided_at):'—');if(m.s.void_reason)pair('Void reason',m.s.void_reason)}
- pair('Receipt reference',m.number,{bold:true,color:MAROON});pair('Date',date(m.date));
+ pair('Receipt reference',m.number,{bold:true,color:MAROON});pair('Date',date(m.date));pair('Time',new Date(m.date).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Karachi'}));
  if(m.pay)pair('Sale receipt',m.s.receipt+' · '+date(m.s.created_at));
  if(m.s.customer_name)pair('Customer',m.s.customer_name);
  if(m.s.phone)pair('Phone',m.s.phone);
@@ -77,18 +83,18 @@ async function draw(m,format){
  if(m.pay){add(t?54:66,(x,y)=>{x.fillStyle=t?'#fff':IVORY;x.fillRect(pad,y,inner,t?48:58);x.strokeStyle=t?'#000':GOLD;x.strokeRect(pad,y,inner,t?48:58);
    put(x,'Amount received · '+m.pay.method,W/2,y+8,{align:'center'});put(x,money(m.pay.amount),W/2,y+(t?23:27),{align:'center',head:true,size:t?18:23,color:MAROON})});gap(6)}
 
- // items
- const cQty=W-pad-(t?0:230),cPrice=W-pad-110,right=W-pad;
- const nameWidth=t?inner:cQty-pad-60;
+ // items: thermal puts the name on its own line with Qty, Price and Amount under it
+ const right=W-pad-6,cPrice=W-pad-(t?78:120),cQty=W-pad-(t?170:240),nameWidth=t?inner-12:cQty-pad-50;
  const head={h:fs+16,fn:(x,y)=>{x.fillStyle=t?'#000':MAROON;x.fillRect(pad,y,inner,fs+11);const o={bold:true,color:'#fff'};
-   put(x,'Perfume',pad+6,y+5,o);if(!t){put(x,'Qty',cQty,y+5,{...o,align:'right'});put(x,'Price',cPrice,y+5,{...o,align:'right'})}put(x,'Amount',right-6,y+5,{...o,align:'right'})}};
+   put(x,'# Perfume',pad+6,y+5,o);put(x,'Qty',cQty,y+5,{...o,align:'right'});put(x,'Price',cPrice,y+5,{...o,align:'right'});put(x,'Amount',right,y+5,{...o,align:'right'})}};
  blocks.push(head);
- for(const i of m.s.sale_items){
-  const names=wrap(`${i.name} ${i.size_ml}ml${i.gift?' (gift box)':''}`,nameWidth-6,fs),amount=money(i.qty*i.unit_price);
-  add(names.length*lh+(t?lh:0)+9,(x,y)=>{names.forEach((l,k)=>put(x,l,pad+(t?0:6),y+3+k*lh));
-   if(t){const yy=y+3+names.length*lh;put(x,`${i.qty} × ${money(i.unit_price)}`,pad,yy,{color:'#555'});put(x,amount,right,yy,{align:'right'})}
-   else{put(x,String(i.qty),cQty,y+3,{align:'right'});put(x,money(i.unit_price),cPrice,y+3,{align:'right'});put(x,amount,right-6,y+3,{align:'right'})}
-   rule(x,y+names.length*lh+(t?lh:0)+7,'#DDD1BC')},{item:true})}
+ m.s.sale_items.forEach((i,n)=>{
+  const names=wrap(`${n+1}. ${i.name} ${i.size_ml}ml${i.gift?' (gift box)':''}`,nameWidth,fs),h=names.length*lh+(t?lh:0)+9;
+  add(h,(x,y)=>{names.forEach((l,k)=>put(x,l,pad+6,y+3+k*lh));
+   const yy=t?y+3+names.length*lh:y+3;
+   put(x,String(i.qty),cQty,yy,{align:'right'});put(x,money(i.unit_price),cPrice,yy,{align:'right'});put(x,money(i.qty*i.unit_price),right,yy,{align:'right'});
+   rule(x,y+h-2,'#DDD1BC')},{item:true})});
+ pair('Total items',String(m.s.sale_items.reduce((n,i)=>n+Number(i.qty),0)),{bold:true});
  gap(6);
  // totals
  for(const [k,v] of m.rows)pair(k,v);
@@ -102,21 +108,31 @@ async function draw(m,format){
  gap(12);add(6,(x,y)=>rule(x,y,t?MAROON:GOLD,1));
  centred(settings.tagline||'ONE EMPIRE, MANY BRANDS FOR HIM AND HER',{size:t?9:11,bold:true,color:MAROON});gap(4);
  centred('10–14 HOURS LASTING GUARANTEE',{size:t?9:11,bold:true,color:MAROON});
- centred(settings.receipt_policy||'پرفیوم کی 10–14 گھنٹے lasting guarantee۔ پرفیوم کلیم 7 دن کے اندر کریں۔ خراب یا غلط آئٹم 48 گھنٹوں میں رپورٹ کریں۔',{size:t?8:10});
- if(settings.receipt_footer)centred(settings.receipt_footer,{size:t?8:10});
+ const policy=String(settings.receipt_policy||'پرفیوم کی 10–14 گھنٹے lasting guarantee۔ پرفیوم کلیم 7 دن کے اندر کریں۔ خراب یا غلط آئٹم 48 گھنٹوں میں رپورٹ کریں۔').trim().replace(/^terms\s*(&|and)\s*conditions\s*:?\s*/i,'');
+ gap(8);add(6,(x,y)=>rule(x,y,t?MAROON:GOLD,1));
+ block('Terms & Conditions','left',{size:t?11:13,bold:true,color:MAROON});gap(2);
+ // A short line with no number, bullet or full stop is a section heading, printed bold.
+ for(const line of policy.split('\n'))block(line,'left',{size:t?9:11,bold:/^[A-Z0-9][A-Za-z0-9 &-]{2,40}$/.test(line.trim())});
+ if(settings.receipt_footer){gap(8);add(6,(x,y)=>rule(x,y,t?MAROON:GOLD,1));block(settings.receipt_footer,'center',{size:t?10:12,bold:true})}
+ gap(8);
  if(qr){const qsize=t?104:126;add(qsize+8,(x,y)=>{x.fillStyle='#fff';x.fillRect((W-qsize)/2,y,qsize,qsize);x.drawImage(qr,(W-qsize)/2,y,qsize,qsize)});centred('Scan to pay',{size:t?8:10,bold:true,color:MAROON})}
- centred('WhatsApp: 0302 9793709 · theclothingempire.pk',{size:t?7:9});gap(6);
+ if(!/9793709/.test(settings.receipt_footer||''))centred('WhatsApp: 0302 9793709 · www.theclothingempire.pk',{size:t?7:9});
+ gap(6);
 
  const A4H=1123,bottom=A4H-48,pages=[[]];let y=t?14:44;
+ // A4: a receipt that runs slightly over is shrunk onto one page instead of spilling onto a second.
+ const total=blocks.reduce((n,b)=>n+b.h,0),fit=!t&&total>bottom-44&&total*.7<=bottom-44?(bottom-44)/total:1;
  for(const b of blocks){
-  if(!t&&y+b.h>bottom){pages.push([]);y=44;if(b.item){pages.at(-1).push([head,y]);y+=head.h}}
+  if(!t&&fit===1&&y+b.h>bottom){pages.push([]);y=44;if(b.item){pages.at(-1).push([head,y]);y+=head.h}}
   pages.at(-1).push([b,y]);y+=b.h}
  const H=t?Math.ceil(y+18):A4H;
  return{wmm:t?80:210,hmm:t?+(H*80/W).toFixed(1):297,canvases:pages.map((list,n)=>{
   const c=document.createElement('canvas');c.width=W*scale;c.height=H*scale;const x=c.getContext('2d');x.scale(scale,scale);
   x.fillStyle='#fff';x.fillRect(0,0,W,H);
   if(!t){x.fillStyle=MAROON;x.fillRect(0,0,W,14);x.fillStyle=GOLD;x.fillRect(0,14,W,3)}
+  x.save();if(fit<1){x.translate(W*(1-fit)/2,44*(1-fit));x.scale(fit,fit)}
   for(const [b,at] of list)b.fn(x,at);
+  x.restore();
   if(!t&&pages.length>1)put(x,`Page ${n+1} of ${pages.length}`,W-pad,A4H-32,{align:'right',size:10});
   return c})}}
 
