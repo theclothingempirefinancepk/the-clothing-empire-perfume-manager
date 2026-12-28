@@ -1,0 +1,18 @@
+.rc-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.rc-bar h2{margin:0;color:var(--maroon)}
+.rc-tabs{display:flex;gap:8px}.rc-tabs button{flex:1}.rc-tabs [aria-pressed=true]{background:var(--maroon);color:var(--white)}
+#rc,#pay{width:min(640px,calc(100vw - 20px))}
+#rcPages{margin:12px 0;background:var(--ivory);padding:10px;border-radius:12px;max-height:48dvh;overflow:auto}
+#rcPages img{display:block;width:100%;margin:0 auto 10px;box-shadow:var(--shadow)}#rcPages.thermal img{max-width:302px}
+#rcWa{width:100%;margin-top:10px}
+#saleMsg button{display:block;margin-top:8px}
+#recent [role=button]{cursor:pointer}#recent [role=button]:hover{background:var(--tint)}
+#instalments .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:14px}#instalments .tools input[type=search]{flex:1;min-width:200px;margin:0}
+#planList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.plan{display:grid;gap:4px;align-content:start;padding:16px;background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.plan b{color:var(--maroon);font-size:1.1rem}.plan button{margin-top:8px}.late{color:var(--maroon);font-weight:600}
+#pay h3{margin:18px 0 6px;color:var(--maroon)}#pay .line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+#pay .line b{white-space:nowrap}#pay .line button{min-height:40px;padding:6px 12px}
+#payForm label{margin-bottom:10px}#payForm button{width:100%}#paySaleRc{margin-top:12px}#payMsg:empty{display:none}#payMsg{padding:11px 14px;border-left:4px solid var(--gold);background:var(--ivory);border-radius:10px}
+#printArea{display:none}
+@media print{body{padding:0!important;margin:0!important;background:#fff}body>*:not(#printArea){display:none!important}#printArea{display:block!important}#printArea img{display:block;break-inside:avoid}}
+#pay .line button,.rc-bar button{flex:none;white-space:nowrap;overflow-wrap:normal}

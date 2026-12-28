@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE CLOTHING EMPIRE Perfume Manager</title>
+<meta name="theme-color" content="#7D1C2B">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="receipt.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></symbol><symbol id="i-sale" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5zM9 10V6a3 3 0 016 0v4"/></symbol><symbol id="i-bottle" viewBox="0 0 24 24"><path d="M10 3h4v4h-4zM9 7h6v3l2 2v9H7v-9l2-2zM10 15h4"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/></symbol><symbol id="i-plan" viewBox="0 0 24 24"><path d="M4 6h16v15H4zM4 10h16M8 3v5M16 3v5M8 15h3"/></symbol><symbol id="i-set" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol></svg>
+<header><div class="brand"><span class="logo"><img src="icons/logo.png" alt="The Clothing Empire" width="1086" height="203"></span><div class="appname">THE CLOTHING EMPIRE<br>Perfume Manager · v3.0</div></div><div id="net" role="status">Online</div></header>
+<p id="boot" role="alert" style="max-width:520px;margin:24px auto;padding:0 16px">Loading… If this message remains, the application files did not load. Extract the complete ZIP, keep all files together and check config.js.</p>
+<main id="login" hidden><h1>Sign in</h1><form id="loginForm"><label>Email<input name="email" type="email" required autocomplete="username"></label><label for="pw">Password</label><div class="pw"><input id="pw" name="password" type="password" required autocomplete="current-password"><button type="button" id="pwToggle" aria-label="Show password" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div><button class="primary">Sign in</button></form><p id="loginMsg" role="alert"></p><footer class="biz"><p class="claim">10–14 hours lasting guarantee</p><p class="links"><a href="https://theclothingempire.pk" target="_blank" rel="noopener">theclothingempire.pk</a><a href="https://wa.me/923029793709" target="_blank" rel="noopener">WhatsApp 0302 9793709</a><a href="mailto:theclothingempire.pk@gmail.com">theclothingempire.pk@gmail.com</a></p><p>Umarzai, District Charsadda, Khyber Pakhtunkhwa, Pakistan</p></footer></main>
+<div id="app" hidden>
+<nav aria-label="Main"><a href="#home" class="n-home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a><a href="#prices" class="n-prices"><svg class="i" aria-hidden="true"><use href="#i-bottle"/></svg><span>Inventory</span></a><a href="#recentSales" class="n-recent"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg><span>Recent Sales</span></a><a href="#sale" class="n-sale"><svg class="i" aria-hidden="true"><use href="#i-sale"/></svg><span>New Sale</span></a><a href="#quote" class="n-quote"><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg><span>Price Quotation</span></a><a href="#instalments" class="n-instalments"><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg><span>Instalments</span></a><a href="#settings" class="n-settings"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg><span>Settings</span></a><a href="#more" class="n-more"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg><span>More</span></a></nav>
+<div class="topbar"><span id="today"></span></div>
+<main>
+<p id="msg" class="note" role="status"></p>
+<section id="home">
+ <div class="welcome"><h1>Assalam o Alaikum</h1><p>Here is today’s business at a glance.</p></div>
+ <div class="hero"><div class="main-fig"><span>Today’s sales</span><b id="dSales">—</b></div><div><span>Today’s orders</span><b id="dOrders">—</b></div></div>
+ <div class="quick"><a class="btn primary" href="#sale"><svg class="i" aria-hidden="true"><use href="#i-sale"/></svg>New Sale</a><a class="btn" href="#quote"><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg>Quick Price Quotation</a><a class="btn" href="#prices"><svg class="i" aria-hidden="true"><use href="#i-bottle"/></svg>Inventory</a><a class="btn" href="#settings"><svg class="i" aria-hidden="true"><use href="#i-set"/></svg>Settings</a></div>
+ <div class="find"><label for="q">Find a perfume</label><div class="search"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Name or brand" autocomplete="off"></div><div id="results" class="note" aria-live="polite"></div></div>
+ <div class="ledger"><div><svg class="i" aria-hidden="true"><use href="#i-sale"/></svg><b id="dSold">—</b><span>Perfumes sold today</span></div><div><svg class="i" aria-hidden="true"><use href="#i-quote"/></svg><b id="dDue">—</b><span>Unpaid balance</span></div><div><svg class="i" aria-hidden="true"><use href="#i-plan"/></svg><b id="dPlans">—</b><span>Active instalments</span></div><div><svg class="i" aria-hidden="true"><use href="#i-bottle"/></svg><b id="dStock">—</b><span>Units in stock</span></div></div>
+ <div class="panel"><h2>Low stock</h2><div id="low" class="list"></div></div>
+ <p id="dProfit" class="note"></p>
+ <button class="cost">Show cost &amp; profit</button>
+</section>
+<section id="recentSales" hidden><div class="welcome"><h1>Recent Sales</h1><p>Review your orders, sales totals and receipts.</p></div>
+ <div class="panel"><label>Sales period<select id="recentPeriod"><option value="today">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="all">All sales</option></select></label>
+ <div class="ledger recent-stats"><div><b id="rCount">—</b><span>Orders</span></div><div><b id="rTotal">—</b><span>Sales value</span></div></div><div id="recent" class="list"></div></div>
+ </section>
+ <section id="sale" hidden><h1>New Sale</h1><form id="saleForm">
+<div class="panel"><h2>Perfumes</h2>
+<input id="pickQ" type="search" placeholder="Search perfume" aria-label="Search perfume"><select id="pick" aria-label="Perfume and size"></select>
+<div class="row"><label>Quantity<input id="qty" type="number" min="1" value="1"></label><label><input id="gift" type="checkbox">Gift box</label><button type="button" id="addItem">Add to sale</button></div>
+<div id="cart"></div></div>
+<div class="panel"><h2>Customer and payment</h2>
+<label>Customer name (optional)<input name="customer"></label><label>Phone (optional)<input name="phone" type="tel"></label>
+<label>Payment plan<select name="months"><option value="0">Full payment</option><option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option></select></label>
+<label>Payment method<select name="method" required></select></label>
+<label>Courier<input name="courier" type="number" min="0" step="0.01" value="0"></label><label>Discount (Rs.)<input name="discount" type="number" min="0" step="0.01"></label>
+<label id="paidRow" hidden>Amount paid now<input name="paid" type="number" min="0" step="0.01"></label>
+<div id="totals" class="list"></div><label><input type="checkbox" name="override">Allow this sale when stock is insufficient or not recorded</label>
+<button class="primary" id="saveSale">Save sale</button><p id="saleMsg" role="status"></p></div></form></section>
+<section id="instalments" hidden><h1>Instalments</h1><div class="tools"><input id="planQ" type="search" placeholder="Search name, phone or receipt" aria-label="Search instalments"><label><input type="checkbox" id="planDone">Show fully paid</label></div><div id="planList"></div></section>
+<section id="more" hidden><h1>More</h1>
+ <div class="list">
+  <a href="#prices">Inventory<span class="note">Perfumes and prices</span></a><a href="#recentSales">Sales Records<span class="note">Recent sales and receipts</span></a>
+  <div>Backup &amp; Restore<span class="note">Not available yet</span></div><a href="#settings">Settings<span class="note">Charges and payments</span></a><a href="#quote">Price Quotation<span class="note">WhatsApp</span></a>
+ </div>
+ <div class="row"><button id="out">Sign out</button></div>
+ <h2>Install on your device</h2>
+ <button id="install" hidden>Install app</button>
+ <p class="note">Works once the project is hosted on your own https address. Android: open it in Chrome, then menu ⋮ and “Install app” or “Add to Home screen”. Windows: open it in Chrome or Edge and use the install icon in the address bar.</p>
+</section>
+<section id="prices" hidden><h1>Inventory</h1>
+ <input id="pq" type="search" placeholder="Search name or brand" aria-label="Search perfumes"><div class="row"><select id="brand" aria-label="Brand"></select><select id="size" aria-label="Size"><option value="0">All sizes</option><option value="3">3ml</option><option value="5">5ml</option><option value="10">10ml</option><option value="30">30ml</option><option value="50">50ml</option><option value="100">100ml</option></select><label><input type="checkbox" id="hidden">Show archived perfumes</label></div>
+ <div class="row"><button id="add">Add perfume</button><button class="cost">Show cost &amp; profit</button><button id="site">Import website list</button><button id="template">Download bulk-upload template</button><button id="import">Bulk upload CSV</button><button id="export">Export CSV</button><input id="file" type="file" accept=".csv" hidden></div>
+ <div id="list"></div></section>
+<section id="quote" hidden><h1>Price Quotation</h1><input id="qpickQ" type="search" placeholder="Search perfume" aria-label="Search perfume"><select id="qpick" aria-label="Perfume and size"></select><label>Customer phone<input id="qphone" type="tel"></label><button id="quoteBtn">Prepare message</button><p id="quoteMsg" role="status"></p><p class="note">Preparing a quotation does not record a sale or affect stock.</p><p class="claim">10–14 hours lasting guarantee</p></section>
+<section id="settings" hidden><h1>Settings</h1><form id="setForm"><label>Gift box charge (Rs.)<input name="gift" type="number" min="0" step="0.01" required></label><label>Instalment charge per order (Rs.)<input name="instalment" type="number" min="0" step="0.01" required></label><label>Usual courier charge (Rs.)<input name="courier" type="number" min="0" step="0.01" required></label><label>Tax (%)<input name="tax_rate" type="number" min="0" step="0.01" required></label><label>Tax label<input name="tax_label" required></label><label>Low-stock alert at or below<input name="low_stock" type="number" min="0" step="1" required></label><h2>WhatsApp message templates</h2>
+<label>Quotation policy note (Urdu)<textarea name="quote_policy" rows="3" placeholder="پرفیوم کے لیے 7 دن کی گارنٹی۔ خراب یا غلط آئٹم کی اطلاع 48 گھنٹوں میں دیں۔"></textarea></label>
+<label>Receipt policy note (Urdu)<textarea name="receipt_policy" rows="4" placeholder="خراب یا غلط آئٹم کی اطلاع 48 گھنٹوں میں تصاویر اور ان باکسنگ ویڈیو کے ساتھ دیں۔ منظور شدہ ریفنڈ 5 سے 7 کاروباری دنوں میں۔"></textarea></label>
+<label>Receipt footer / customer note<textarea name="receipt_footer" rows="2" placeholder="Thank you for shopping with us."></textarea></label>
+<label>Brand tagline<input name="tagline" placeholder="ONE EMPIRE, MANY BRANDS FOR HIM AND HER"></label>
+<label>Payment QR code (PNG/JPG)<input id="qrUpload" type="file" accept="image/png,image/jpeg,image/webp"></label>
+<img id="qrPreview" alt="Payment QR preview" class="qr-preview" hidden>
+<button type="button" id="removeQr">Remove payment QR</button>
+<p class="note">QR code is saved with app settings and printed on receipts. Use a clear, square payment QR image.</p>
+<label class="legacy-setting" hidden>Legacy quotation setting<textarea name="quote" rows="2"></textarea></label><h2>Payment methods</h2><div id="methods"></div><div class="row"><button type="button" id="addMethod">Add method</button><button>Save settings</button></div><p id="setMsg" role="status"></p></form>
+<div class="panel about"><h2>About</h2>
+<dl><div><dt>App name</dt><dd>THE CLOTHING EMPIRE PERFUME MANAGER</dd></div><div><dt>Version</dt><dd>3.1.0</dd></div><div><dt>Status</dt><dd>V3.1 Preview</dd></div><div><dt>Business</dt><dd>THE CLOTHING EMPIRE</dd></div><div><dt>Address</dt><dd>Umarzai, District Charsadda, Khyber Pakhtunkhwa, Pakistan</dd></div><div><dt>Guarantee</dt><dd>10–14 hours lasting guarantee</dd></div><div><dt>Tagline</dt><dd>ONE EMPIRE, MANY BRANDS FOR HIM AND HER</dd></div></dl>
+<p class="links"><a href="https://theclothingempire.pk" target="_blank" rel="noopener">theclothingempire.pk</a><a href="https://wa.me/923029793709" target="_blank" rel="noopener">WhatsApp 0302 9793709</a><a href="mailto:theclothingempire.pk@gmail.com">theclothingempire.pk@gmail.com</a></p></div></section>
+</main>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="form"><h2 id="editorTitle">Perfume</h2><label>Perfume name<input name="name" required pattern=".*\S.*"></label><label>Brand<input name="brand"></label><label>Notes (private)<textarea name="notes"></textarea></label><label>Description<textarea name="description" rows="3"></textarea></label><label>Product page link<input name="url" type="url" pattern="https://.*" placeholder="https://"></label><img id="preview" class="thumb" alt="Current picture" hidden><label>Picture<input id="photo" type="file" accept="image/*"></label><button type="button" id="nophoto" hidden>Remove picture</button><label><input type="checkbox" name="active">Available for sale</label><p class="note">Select each size you offer. Empty fields are saved as not entered.</p><div id="sizes"></div><p id="formMsg" role="alert"></p><div class="row"><button id="save">Save perfume</button><button type="button" id="cancel">Cancel</button><button type="button" id="arch">Archive perfume</button><button type="button" id="del">Delete permanently</button></div></form></dialog>
+<dialog id="ask" aria-labelledby="askTitle" aria-describedby="askText"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button type="button" id="askNo" autofocus>Cancel</button><button type="button" id="askYes" class="primary"></button></div></dialog>
+</div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="sale.js"></script>
+<script src="shop.js"></script>
+<script src="receipt.js"></script>
+<script src="pay.js"></script>
+<script src="ui.js"></script>
+<script>document.getElementById('boot').hidden=!!(window.EMPIRE_CONFIG&&window.afterRender)</script>
+</body>
+</html>
